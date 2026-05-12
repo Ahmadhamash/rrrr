@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: thiqa-postgres
+    environment:
+      POSTGRES_USER: thiqa
+      POSTGRES_PASSWORD: thiqa
+      POSTGRES_DB: thiqa
+    ports:
+      - "5432:5432"
+    volumes:
+      - thiqa-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U thiqa -d thiqa"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  thiqa-postgres-data:

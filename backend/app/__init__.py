@@ -1,0 +1,1 @@
+"""Thiqa FastAPI backend."""
